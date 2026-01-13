@@ -1,0 +1,123 @@
+# Query to get all user pool balances at the snapshot timestamp (1762155900)
+query GetSnapshotUserPoolBalances {
+  poolAccountSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900,
+      staked_gt: "0"
+    }
+    orderBy: "poolId"
+    orderDirection: "asc"
+    limit: 1000
+  ) {
+    items {
+      id
+      snapshotTimestamp
+      blockNumber
+      poolId
+      accountAddress
+      staked
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+# Query to get pool totals at the snapshot timestamp
+query GetSnapshotPoolTotals {
+  poolSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900
+    }
+    orderBy: "poolId"
+    orderDirection: "asc"
+  ) {
+    items {
+      id
+      snapshotTimestamp
+      blockNumber
+      poolId
+      totalStaked
+      totalSupply
+    }
+  }
+}
+
+# Query to get snapshot for a specific pool
+query GetSnapshotByPool($poolId: String!) {
+  poolAccountSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900,
+      poolId: $poolId,
+      staked_gt: "0"
+    }
+    orderBy: "accountAddress"
+    orderDirection: "asc"
+  ) {
+    items {
+      accountAddress
+      staked
+    }
+  }
+  
+  poolSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900,
+      poolId: $poolId
+    }
+  ) {
+    items {
+      totalStaked
+      totalSupply
+      blockNumber
+    }
+  }
+}
+
+# Query to get snapshot for a specific user across all pools
+query GetSnapshotByUser($userAddress: String!) {
+  poolAccountSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900,
+      accountAddress: $userAddress,
+      staked_gt: "0"
+    }
+    orderBy: "poolId"
+    orderDirection: "asc"
+  ) {
+    items {
+      poolId
+      staked
+      blockNumber
+    }
+  }
+}
+
+# Paginated query for large datasets
+query GetSnapshotUserPoolBalancesPaginated($cursor: String, $limit: Int!) {
+  poolAccountSnapshots(
+    where: { 
+      snapshotTimestamp: 1762155900,
+      staked_gt: "0"
+    }
+    orderBy: "poolId"
+    orderDirection: "asc"
+    after: $cursor
+    limit: $limit
+  ) {
+    items {
+      id
+      poolId
+      accountAddress
+      staked
+      blockNumber
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.ponder/
+generated/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+*.min.js
+*.d.ts
+ponder.log

@@ -1,0 +1,41 @@
+{
+  "name": "aura-ponder",
+  "version": "1.0.0",
+  "description": "Ponder indexer for Aura Finance on Gnosis",
+  "main": "index.js",
+  "scripts": {
+    "dev": "PONDER_HOST=0.0.0.0 ponder dev",
+    "start": "ponder start",
+    "serve": "PONDER_HOST=0.0.0.0 ponder serve",
+    "codegen": "ponder codegen",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\""
+  },
+  "keywords": [
+    "aura",
+    "ponder",
+    "indexer",
+    "gnosis"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.14.0",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@hono/node-server": "^1.19.7",
+    "@ponder/core": "0.7.17",
+    "@types/node": "^25.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.53.0",
+    "@typescript-eslint/parser": "^8.53.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "hono": "^4.11.1",
+    "pg": "^8.16.3",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.0",
+    "viem": "^2.43.2"
+  }
+}
